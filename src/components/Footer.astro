@@ -1,12 +1,8 @@
 ---
-import { getPosts } from "@/posts";
+import { CATEGORIES } from "@/const";
 
 const options = { year: "numeric" } as const;
 const year = new Intl.DateTimeFormat("en-US", options).format(new Date());
-const posts = await getPosts();
-const categories = Array.from(
-  new Set<string>(posts.map(({ data }) => data.category)),
-);
 ---
 
 <footer class="footer">
@@ -25,7 +21,7 @@ const categories = Array.from(
       </form>
       <p class="footer_categories">
         {
-          categories.map((category) => (
+          CATEGORIES.map((category) => (
             <a class="footer_category" href={`/categories/${category}/`}>
               {category}
             </a>
