@@ -39,6 +39,19 @@ const { width, height } = images[0];
         />
       ))
     }
+    <!-- Duplicates the nav buttons below, so keep it out of the tab order and accessibility tree -->
+    <button
+      class="slide-viewer-overlay prev"
+      tabindex="-1"
+      aria-hidden="true"
+      disabled
+    ></button>
+    <button
+      class="slide-viewer-overlay next"
+      tabindex="-1"
+      aria-hidden="true"
+      disabled={images.length === 1}
+    ></button>
   </div>
   <div class="slide-viewer-nav">
     <button class="slide-viewer-button prev" aria-label="前のスライド" disabled>
@@ -78,8 +91,8 @@ const { width, height } = images[0];
 <script>
   for (const viewer of document.querySelectorAll(".slide-viewer")) {
     const pages = viewer.querySelectorAll<HTMLImageElement>(".slide-viewer-page");
-    const prev = viewer.querySelector<HTMLButtonElement>(".prev")!;
-    const next = viewer.querySelector<HTMLButtonElement>(".next")!;
+    const prevs = viewer.querySelectorAll<HTMLButtonElement>(".prev");
+    const nexts = viewer.querySelectorAll<HTMLButtonElement>(".next");
     const counter = viewer.querySelector(".slide-viewer-counter .current")!;
     let current = 0;
 
@@ -96,8 +109,8 @@ const { width, height } = images[0];
       load(current + 1);
       pages.forEach((page, i) => page.classList.toggle("active", i === current));
       counter.textContent = String(current + 1);
-      prev.disabled = current === 0;
-      next.disabled = current === pages.length - 1;
+      for (const prev of prevs) prev.disabled = current === 0;
+      for (const next of nexts) next.disabled = current === pages.length - 1;
       // Keep the URL shareable without polluting the browser history
       history.replaceState(null, "", `#${current + 1}`);
     };
@@ -105,8 +118,12 @@ const { width, height } = images[0];
     load(1);
     const initial = location.hash.match(/^#(\d+)$/);
     if (initial) show(Number(initial[1]) - 1);
-    prev.addEventListener("click", () => show(current - 1));
-    next.addEventListener("click", () => show(current + 1));
+    for (const prev of prevs) {
+      prev.addEventListener("click", () => show(current - 1));
+    }
+    for (const next of nexts) {
+      next.addEventListener("click", () => show(current + 1));
+    }
     window.addEventListener("keydown", (e) => {
       // Ignore key presses while the user is typing in a form field
       if (
@@ -142,6 +159,43 @@ const { width, height } = images[0];
   }
   .slide-viewer-page.active {
     visibility: visible;
+  }
+  .slide-viewer-overlay {
+    position: absolute;
+    top: 0;
+    display: block;
+    width: min(120px, 10%);
+    height: 100%;
+    padding: 0;
+    touch-action: manipulation;
+    user-select: none;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.2s linear;
+    -webkit-tap-highlight-color: transparent;
+    /* Partially invert the slide beneath, so the overlay stays visible on both light and dark slides */
+    mix-blend-mode: difference;
+  }
+  .slide-viewer-overlay.prev {
+    left: 0;
+  }
+  .slide-viewer-overlay.next {
+    right: 0;
+  }
+  /* Returning to the tab restores focus with a visible ring; keyboard users use the nav buttons instead */
+  .slide-viewer-overlay:focus {
+    outline: none;
+  }
+  .slide-viewer-overlay:disabled {
+    visibility: hidden;
+  }
+  /* Touch devices keep :hover after a tap, so show the overlay only for real pointers */
+  @media (hover: hover) {
+    .slide-viewer-overlay:hover {
+      background-color: rgb(255 255 255 / 15%);
+    }
   }
   .slide-viewer-nav {
     display: flex;
