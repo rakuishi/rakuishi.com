@@ -7,7 +7,7 @@ title: Error:Minimum supported Gradle version is 3.3. Current version is 2.14.1.
 
 Android Studio で Gradle のバージョンを上げた際、下記エラーで躓いたのでメモしておきます。
 
-```
+```text
 Error:Minimum supported Gradle version is 3.3. Current version is 2.14.1. If using the gradle wrapper, try editing the distributionUrl in /Users/YourName/Path/gradle/wrapper/gradle-wrapper.properties to gradle-3.3-all.zip
 ```
 

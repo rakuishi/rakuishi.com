@@ -126,7 +126,7 @@ ForegroundService.start(this);
 
 ちなみに、5 秒以内に呼ばなかった場合は RemoteServiceException を吐いてクラッシュします。
 
-```
+```text
 android.app.RemoteServiceException: Context.startForegroundService() did not then call Service.startForeground()
 ```
 

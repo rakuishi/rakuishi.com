@@ -22,7 +22,7 @@ Google 純正アプリから読み取れる隠れ仕様として、背景を白�
 
 compileSdkVersion, targetSdkVersion を API Level 26 にし、`res/mipmap-anydpi-v26/ic_launcher.xml` を設置します。
 
-```
+```text
 res/
 ├── mipmap-anydpi-v26/
 │   └── ic_launcher.xml

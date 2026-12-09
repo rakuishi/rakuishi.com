@@ -27,20 +27,22 @@ Finder を開いていて、Alfred 上に `terminal` と入力することで Te
 
 実際には、Alfred 内で以下の AppleScript を呼び出している。
 
-    on alfred_script(q)
-    	tell application "Finder"
-    		set selections to selection
-    		if ((count of selections) > 0) then
-    			set myPath to (quoted form of POSIX path of (item 1 of selections as alias))
-    			tell application "Terminal"
-    				activate
-    				tell window 1
-    					do script "cd $(dirname " & myPath & "); clear"
-    				end tell
-    			end tell
-    		end if
-    	end tell
-    end alfred_script
+```applescript
+on alfred_script(q)
+	tell application "Finder"
+		set selections to selection
+		if ((count of selections) > 0) then
+			set myPath to (quoted form of POSIX path of (item 1 of selections as alias))
+			tell application "Terminal"
+				activate
+				tell window 1
+					do script "cd $(dirname " & myPath & "); clear"
+				end tell
+			end tell
+		end if
+	end tell
+end alfred_script
+```
 
 多くの Workflow は、決めたコマンドで起動し、シェルスクリプト／AppleScript／PHP／Ruby／Python／Perl などを走らせ、その結果に応じて、コピーしたり起動したりサイトを開いたりという処理を行っている。
 

@@ -90,7 +90,7 @@ export async function getStaticProps() {
 
 YAML front matter を `*.md` に記述してブログ記事を管理しているのですが、この YAML 部分を処理する `gray-matter` を経由した `getStaticProps` が次のエラーを吐くことがありました。
 
-```
+```text
 Error: Error serializing `.post.date` returned from `getStaticProps` in "/archives/[slug]".
 Reason: `object` ("[object Date]") cannot be serialized as JSON. Please only return JSON serializable data types.
 ```

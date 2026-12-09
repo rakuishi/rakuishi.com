@@ -15,8 +15,10 @@ Chrome, Safari, Firefox, IE などといったブラウザには、各々、デ�
 
 Normalize.css は、HTML の head 内で以下のように宣言して使います：
 
-    <link rel="stylesheet" href="/css/normalize.css">
-    <link rel="stylesheet" href="/css/style.css">
+```html
+<link rel="stylesheet" href="/css/normalize.css">
+<link rel="stylesheet" href="/css/style.css">
+```
 
 スタイルシート内から `@import` を使用して複数の CSS を読み込ませる方法もありますが、パフォーマンス的に好ましくないので避けてください。
 
@@ -47,21 +49,23 @@ box-sizing プロパティは、幅と高さの計算方法を変える際に使
 
 試しに、box-sizing の指定の異なる、ふたつのクラスを用意してみました。
 
-    .content-box {
-      box-sizing: content-box; /* デフォルト値 */
-      display: block;
-      width: 300px;
-      padding: 20px;
-      border: 10px;
-    }
+```css
+.content-box {
+  box-sizing: content-box; /* デフォルト値 */
+  display: block;
+  width: 300px;
+  padding: 20px;
+  border: 10px;
+}
 
-    .border-box {
-      box-sizing: border-box;
-      display: block;
-      width: 300px;
-      padding: 20px;
-      border: 10px;
-    }
+.border-box {
+  box-sizing: border-box;
+  display: block;
+  width: 300px;
+  padding: 20px;
+  border: 10px;
+}
+```
 
 content-box は、全体の横幅が 360px（width + padding _ 2 + border _ 2）になります。一方、border-box は、全体の横幅が 300px で、その中に padding と border が詰まっています。ですので、実質的な横幅は、240px（width - padding _ 2 - border _ 2）となります。
 
@@ -69,12 +73,14 @@ content-box は、全体の横幅が 360px（width + padding _ 2 + border _ 2）
 
 例えば、以下のように宣言した場合は、横幅 100% で、内部に余白（padding）に 20px の指定になります。どのデバイス横幅でも 20px 余白が表示されます。
 
-    .container {
-      box-sizing: border-box;
-      display: block;
-      width: 100%;
-      padding: 0 20px;
-    }
+```css
+.container {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 0 20px;
+}
+```
 
 これが、`box-sizing: content-box` の時は、横幅が 100% + 20px \* 2 となり、100% を超えてしまうことになります。100% を超えてしまうと、横幅がデバイスよりもはみでてしまって、サイト全体がたつきます。
 
@@ -82,11 +88,15 @@ content-box は、全体の横幅が 360px（width + padding _ 2 + border _ 2）
 
 例えば、あるソーシャルゲームに登場するモンスター名を装飾するために、以下の様なクラスを宣言したとしましょう。
 
-    .title-monster { /* 背景が赤くて、文字が白いスタイル */ }
+```css
+.title-monster { /* 背景が赤くて、文字が白いスタイル */ }
+```
 
 しかし、このスタイルを別の場所で使いたくなった時に（例えば、そのソーシャルゲームに登場するアイテム名）、`title-monster` を指定するのはしっくり来ません。ですので、クラス名には monster のような具体的なものではなくて、背景が赤いというような名前を付けておくと良いです。
 
-    .title-bg-red { /* 背景が赤くて、文字が白いスタイル */ }
+```css
+.title-bg-red { /* 背景が赤くて、文字が白いスタイル */ }
+```
 
 ## `#id`, `!important` は極力使わないようにする
 

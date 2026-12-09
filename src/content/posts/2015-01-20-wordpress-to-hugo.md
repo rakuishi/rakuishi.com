@@ -22,9 +22,11 @@ title: "WordPress から Hugo に乗り換えました"
 
 `go get` して Hugo を導入して、新規サイトを作成。
 
-    $ export GOPATH=$HOME/go
-    $ go get -v github.com/spf13/hugo
-    $ hugo new site rakuishi.com
+```bash
+$ export GOPATH=$HOME/go
+$ go get -v github.com/spf13/hugo
+$ hugo new site rakuishi.com
+```
 
 参考：[Hugo Quickstart Guide](http://gohugo.io/overview/quickstart/)
 
@@ -44,29 +46,37 @@ title: "WordPress から Hugo に乗り換えました"
 
 layouts にオリジナルテーマを書くか、テーマをクローンしてくる。テーマは、あまり揃っていないので、自作するのが吉。
 
-    $ git clone --recursive https://github.com/spf13/hugoThemes themes
+```bash
+$ git clone --recursive https://github.com/spf13/hugoThemes themes
+```
 
 ### .htaccess にリダイレクトを追加する
 
 WordPress は /feed に、Hugo は /index.xml にフィードを吐き出しているからリダイレクト処理を static/.htaccess に書く。
 
-    RedirectMatch 301 /feed /index.xml
+```apache
+RedirectMatch 301 /feed /index.xml
+```
 
 ### ローカル環境
 
 ローカル環境を起動できます。`--buildDrafts` は、ドラフト記事も生成。`--watch` は、記事を保存した時に、ブラウザが自動リロードされる。http://localhost:1313/ からローカル環境が見えます。
 約 420 記事あるこのブログの生成時間は、400ms ぐらいでした。
 
-    $ hugo server --buildDrafts --watch
-    $ hugo server --theme=redlounge --buildDrafts --watch
+```bash
+$ hugo server --buildDrafts --watch
+$ hugo server --theme=redlounge --buildDrafts --watch
+```
 
 ### サーバーとデータをシンクする
 
 `rsync` コマンドで同期させている。以下のようなシェルスクリプトを書いた。
 
-    #!/bin/sh
-    hugo
-    rsync -auv --delete ~/Dropbox/Private/rakuishi.com/public/ rakuishi@rakuishi.sakura.ne.jp:/home/rakuishi/www/
+```bash
+#!/bin/sh
+hugo
+rsync -auv --delete ~/Dropbox/Private/rakuishi.com/public/ rakuishi@rakuishi.sakura.ne.jp:/home/rakuishi/www/
+```
 
 ## 雑感
 

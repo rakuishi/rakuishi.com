@@ -27,7 +27,7 @@ title: "Docker で WordPress サイト開発を始める"
 
 Docker Toolbox のインストール時に、アプリケーションフォルダに追加される Docker Quickstart Terminal.app を起動し、`default` という名前で用意された Linux 環境を立ち上げます。起動に成功するとコンテナを積んでいる Moby Dock くんが表示されます。
 
-```
+```text
                         ##         .
                   ## ## ##        ==
                ## ## ## ## ##    ===
@@ -96,13 +96,13 @@ $ docker exec docker-wordpress sh -c "cp -r /app/wp-content/ /data-share/public_
 
 Dockerfile に記述している以下のコメントアウトを外します。
 
-```
+```dockerfile
 # ADD public_html/wp-content /app/wp-content
 ```
 
 mysql-setup.sh に記述している以下のコメントアウトを外します。
 
-```
+```bash
 # mysql -uroot wordpress < /dump.sql
 ```
 

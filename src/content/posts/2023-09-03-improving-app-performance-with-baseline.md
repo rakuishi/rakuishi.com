@@ -46,7 +46,7 @@ app/build.gradle の release ビルドの `signingConfig signingConfigs.release`
 
 まずは、ベンチマークビルドの難読化を防ぐために app/proguard-rules-benchmark.pro を作成します。
 
-```
+```text
 -dontobfuscate
 ```
 
@@ -99,7 +99,7 @@ class StartupBenchmark {
 
 StartupBenchmark クラス名横の ▶ より接続している端末上で計測されます。ベースラインプロファイル適用前は次のような計測結果となりました。今はまだふたつの値はほぼ同じになります。
 
-```
+```text
 StartupBenchmark_startupNoCompilation
 timeToInitialDisplayMs min 584.8, median 600.8, max 626.0
 Traces: Iteration 0 1 2 3 4
@@ -113,7 +113,7 @@ Traces: Iteration 0 1 2 3 4
 
 先程の計測処理は接続されている端末に対して行われており、実際には次のコマンドが走っていました。
 
-```
+```bash
 % ./gradlew :app:benchmark:connectedBenchmarkAndroidTest
 ```
 
@@ -147,7 +147,7 @@ android {
 
 先程のベンチマークテストは次のように書き換えることにより、この仮想デバイス上で走らせることができます。
 
-```
+```bash
 % ./gradlew :app:benchmark:pixel7Api33BenchmarkAndroidTest
 ```
 
@@ -185,13 +185,13 @@ class BaselineProfileGenerator {
 
 作成後、先程と同じ benchmark コマンドにベースラインプロファイルのテストだけを指定したものを走らせます。
 
-```
+```bash
 % ./gradlew :app:benchmark:pixel7Api33BenchmarkAndroidTest -P android.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile
 ```
 
 テスト後 app/benchmark/build/outputs 配下にベースラインプロファイルが出力されます。これを app/src/main 以下に配置してベースラインプロファイルを有効にします。
 
-```
+```bash
 % cp app/benchmark/build/outputs/managed_device_android_test_additional_output/benchmark/pixel7Api33/BaselineProfileGenerator_startup-baseline-prof.txt app/src/main/baseline-prof.txt
 ```
 
@@ -199,7 +199,7 @@ class BaselineProfileGenerator {
 
 確認のため、接続した端末に対して StartupBenchmark を走らせてみます。中央値を見るとプロファイル利用時は 60ms 弱早くなっていることが確認できます。
 
-```
+```text
 StartupBenchmark_startupNoCompilation
 timeToInitialDisplayMs min 583.2, median 608.0, max 642.1
 Traces: Iteration 0 1 2 3 4
@@ -213,7 +213,7 @@ Traces: Iteration 0 1 2 3 4
 
 ここまでのまとめとして、実運用では CI 上で release ビルドする前に次の 2 つのコマンドを走らせればベースラインプロファイルが含まれます。
 
-```
+```bash
 % ./gradlew :app:benchmark:pixel7Api33BenchmarkAndroidTest -P android.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile
 % cp app/benchmark/build/outputs/managed_device_android_test_additional_output/benchmark/pixel7Api33/BaselineProfileGenerator_startup-baseline-prof.txt app/src/main/baseline-prof.txt
 ```

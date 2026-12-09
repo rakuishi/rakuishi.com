@@ -147,7 +147,7 @@ plugins {
 
 実装としては Android アプリのプロジェクト直下に build-logic モジュールを作成して、以下のように各ファイルを設置します：
 
-```
+```text
 build-logic/
 ├── settings.gradle.kts
 ├── gradle.properties

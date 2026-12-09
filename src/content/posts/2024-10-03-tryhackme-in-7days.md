@@ -192,7 +192,7 @@ $ hashcat -m 18200 hash.txt passwordlist.txt
 
 この際、次のエラーが表示されたため、Vertual Box のメモリを 2024 → 4048MB に増やした。
 
-```
+```text
 * Device #1: cpu-sandybridge-Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz, 708/1480 MB (256 MB allocatable), 2MCU
 ```
 

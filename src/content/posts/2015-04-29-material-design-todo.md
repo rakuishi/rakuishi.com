@@ -28,54 +28,60 @@ Android マテリアルデザインガイドの何が良いかというと、色
 
 #### colors.xml
 
-    <color name="myPrimaryColor">#3F51B5</color>
-    <color name="myPrimaryDarkColor">#303F9F</color>
-    <color name="myAccentColor">#FF4081</color>
-    <color name="myDrawerBackground">#FFF</color>
-    <color name="myWindowBackground">#FFF</color>
-    <color name="myTextPrimaryColor">#212121</color>
-    <color name="myNavigationColor">#000</color>
+```xml
+<color name="myPrimaryColor">#3F51B5</color>
+<color name="myPrimaryDarkColor">#303F9F</color>
+<color name="myAccentColor">#FF4081</color>
+<color name="myDrawerBackground">#FFF</color>
+<color name="myWindowBackground">#FFF</color>
+<color name="myTextPrimaryColor">#212121</color>
+<color name="myNavigationColor">#000</color>
 
-    <color name="myTextColor">#212121</color>
-    <color name="mySecondaryTextColor">#727272</color>
-    <color name="myDisabledTextColor">#B8B8B8</color>
-    <color name="myHintTextColor">#B8B8B8</color>
-    <color name="myDividerColor">#DADADA</color>
+<color name="myTextColor">#212121</color>
+<color name="mySecondaryTextColor">#727272</color>
+<color name="myDisabledTextColor">#B8B8B8</color>
+<color name="myHintTextColor">#B8B8B8</color>
+<color name="myDividerColor">#DADADA</color>
+```
 
 #### dimens.xml
 
-    <!-- Keylines and spacing
-         http://www.google.com/design/spec/layout/metrics-keylines.html -->
-    <!-- Space between content areas -->
-    <dimen name="dp_8">8dp</dimen>
-    <!-- Defaults screen margin -->
-    <dimen name="dp_16">16dp</dimen>
-    <!-- Status bar, Icon size -->
-    <dimen name="dp_24">24dp</dimen>
-    <!-- Raised button height -->
-    <dimen name="dp_36">36dp</dimen>
-    <!-- Avatar -->
-    <dimen name="dp_40">40dp</dimen>
-    <!-- Subtitle, List Item -->
-    <dimen name="dp_48">48dp</dimen>
-    <!-- Toolbar height, Floating button size -->
-    <dimen name="dp_56">56dp</dimen>
-    <!-- Button min width -->
-    <dimen name="dp_64">64dp</dimen>
-    <!-- Title, List item -->
-    <dimen name="dp_72">72dp</dimen>
+```xml
+<!-- Keylines and spacing
+     http://www.google.com/design/spec/layout/metrics-keylines.html -->
+<!-- Space between content areas -->
+<dimen name="dp_8">8dp</dimen>
+<!-- Defaults screen margin -->
+<dimen name="dp_16">16dp</dimen>
+<!-- Status bar, Icon size -->
+<dimen name="dp_24">24dp</dimen>
+<!-- Raised button height -->
+<dimen name="dp_36">36dp</dimen>
+<!-- Avatar -->
+<dimen name="dp_40">40dp</dimen>
+<!-- Subtitle, List Item -->
+<dimen name="dp_48">48dp</dimen>
+<!-- Toolbar height, Floating button size -->
+<dimen name="dp_56">56dp</dimen>
+<!-- Button min width -->
+<dimen name="dp_64">64dp</dimen>
+<!-- Title, List item -->
+<dimen name="dp_72">72dp</dimen>
+```
 
 ### ツールバーとナビゲーションドロワー
 
 Android 4.4 → 5.0 になり、印象的だったのが、Navigation Drawer が、Toolbar（Actionbar）上に現れること。その影響なのか Toolbar は、レイアウトファイルに記述すれば使えるようになる。これでこの上に、ドロワーを重ねることができる。
 
-    <android.support.v7.widget.Toolbar
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        style="@style/ToolBarStyle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="?attr/colorPrimary"
-        android:minHeight="@dimen/abc_action_bar_default_height_material" />
+```xml
+<android.support.v7.widget.Toolbar
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/ToolBarStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorPrimary"
+    android:minHeight="@dimen/abc_action_bar_default_height_material" />
+```
 
 これと DrawerLayout を使えば、ある程度までは上手く実装できるのですが、これが結構面倒くさい。自分の場合は、何故かドロワーをエッジスワイプするアクションが途中で止まる（？）不具合が発生し、何日か不貞腐れていたのですが、以下のテンプレートを使えば一瞬だった。神。
 
@@ -97,14 +103,16 @@ Realm は、`RealmObject` を継承したモデルを元にデータベースを
 
 Realm-Java では、Autoincrement がまだ使えないようなので、最大値 + 1 して簡易的に実現した。
 
-    public void insert(String name, boolean completed) {
-        mRealm.beginTransaction();
-        Todo todo = mRealm.createObject(Todo.class);
-        todo.setId((int)mRealm.where(Todo.class).maximumInt("id") + 1);
-        todo.setName(name);
-        todo.setCompleted(completed);
-        mRealm.commitTransaction();
-    }
+```java
+public void insert(String name, boolean completed) {
+    mRealm.beginTransaction();
+    Todo todo = mRealm.createObject(Todo.class);
+    todo.setId((int)mRealm.where(Todo.class).maximumInt("id") + 1);
+    todo.setName(name);
+    todo.setCompleted(completed);
+    mRealm.commitTransaction();
+}
+```
 
 ## こぼればなし
 
@@ -112,14 +120,18 @@ Realm-Java では、Autoincrement がまだ使えないようなので、最大�
 
 例えば、ある ActivityA から ActivityB を呼びたい時に、B に以下を書いておけば：
 
-    public static Intent createIntent(Context context, int id) {
-        Intent intent = new Intent(context, ActivityB.class);
-        intent.putExtra("extra.id", id);
-        return intent;
-    }
+```java
+public static Intent createIntent(Context context, int id) {
+    Intent intent = new Intent(context, ActivityB.class);
+    intent.putExtra("extra.id", id);
+    return intent;
+}
+```
 
 ActivityA から ActivityB を呼ぶときは、以下で良い：
 
-    startActivity(ActivityB.createIntent(this, "1"));
+```java
+startActivity(ActivityB.createIntent(this, "1"));
+```
 
 AcitityA からは、ActivityB に渡す値のキーを気にする必要がないから、綺麗にまとまる。

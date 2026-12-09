@@ -17,7 +17,7 @@ Android Studio 3.2.0 には「Refactor -> Migrate to AndroidX...」が追加さ�
 + classpath 'com.android.tools.build:gradle:3.2.0'
 ```
 
-```
+```diff
 // gradle-wrapper.properties
 - distributionUrl=https\://services.gradle.org/distributions/gradle-4.4-all.zip
 + distributionUrl=https\://services.gradle.org/distributions/gradle-4.6-all.zip
@@ -25,7 +25,7 @@ Android Studio 3.2.0 には「Refactor -> Migrate to AndroidX...」が追加さ�
 
 以上を書き換えてビルドした後、Fabric 1.+ では以下のエラーが出ました。最新安定版の 1.26.0 だと動作不良だったため 1.25.4 を指定します。
 
-```
+```text
 Could not find method create() for arguments
 [crashlyticsStoreDeobsRelease,
 class com.crashlytics.tools.gradle.tasks.StoreMappingFileTask,

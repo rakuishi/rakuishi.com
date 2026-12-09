@@ -13,7 +13,7 @@ title: "Docker でよく使用するコマンド一覧"
 
 また、作業するフォルダ上に Dockerfile を用意します。今回はサンプルに LAMP 環境を構築できる [tutumcloud/lamp: LAMP base docker image](https://github.com/tutumcloud/lamp) を使用しました。tutumcloud/lamp では、app フォルダはルートに設定されています。
 
-```
+```dockerfile
 FROM tutum/lamp:latest
 RUN rm -fr /app && mkdir /app
 EXPOSE 80 3306

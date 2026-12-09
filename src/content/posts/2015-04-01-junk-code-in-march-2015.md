@@ -40,19 +40,21 @@ Polymer という Google が作っている Web Components のフレームワー
 
 画面幅に応じて画像を出し分けるのを簡単にする jQuery プラグインを書いた。似たようなプラグインがどこかに転がっていると思うけれど、探せる範囲では使い勝手の良いものがなかった。カスタムデータ属性 `data-*` に、端末ごとに異なる画像パスを指定して使える。
 
-    <img src="images/mobile.png"
-         data-mobile="images/mobile.png"
-         data-phablet="images/phablet.png"
-         data-tablet="images/tablet.png"
-         data-desktop="images/desktop.png"/>
+```html
+<img src="images/mobile.png"
+     data-mobile="images/mobile.png"
+     data-phablet="images/phablet.png"
+     data-tablet="images/tablet.png"
+     data-desktop="images/desktop.png"/>
 
-    <script src="//code.jquery.com/jquery-1.11.2.min.js"></script>
-    <script src="../jquery.responsive-image.js"></script>
-    <script type="text/javascript">
-      $("body").responsiveImage({
-        mobile : 400,
-        phablet: 550,
-        tablet : 750,
-        desktop: 1000,
-      });
-    </script>
+<script src="//code.jquery.com/jquery-1.11.2.min.js"></script>
+<script src="../jquery.responsive-image.js"></script>
+<script type="text/javascript">
+  $("body").responsiveImage({
+    mobile : 400,
+    phablet: 550,
+    tablet : 750,
+    desktop: 1000,
+  });
+</script>
+```
